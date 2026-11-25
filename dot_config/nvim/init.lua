@@ -157,21 +157,25 @@ require("lazy").setup({
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "markdown",
   callback = function()
-    vim.keymap.set({ "n", "i" }, "<leader>x", function()
+    local function toggle_checkbox()
       local line = vim.api.nvim_get_current_line()
       local updated
 
       if line:match("%[%s%]") then
-        updated = line:gsub("%[%s%]", "[x]". 1)
+        updated = line:gsub("%[%s%]", "[x]", 1)
       elseif line:match("%[[xX]%]") then
         updated = line:gsub("%[[xX]%]", "[ ]", 1)
       end
 
       if updated then
-        local pops = vim.api.nvim_win_get_cursor(0)
+        local pos = vim.api.nvim_win_get_cursor(0)
         vim.api.nvim_set_current_line(updated)
         vim.api.nvim_win_set_cursor(0, pos)
       end
-    end, { bufffer = true, desc = "Toggle markdown checkbox" })
+    end
+
+    vim.keymap.set({ "n", "i" }, "<C-Space>", toggle_checkbox, { buffer = true, desc = "Toggle markdown checkbox" })
+    vim.keymap.set({ "n", "i" }, "<C-@>", toggle_checkbox, { buffer = true, desc = "Toggle markdown checkbox" })
   end,
 })
+
