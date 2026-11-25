@@ -153,3 +153,25 @@ require("lazy").setup({
   -- v2.x needs Neovim 0.11; Debian 13 ships 0.10, so stay on the last 1.x release
   { "lewis6991/gitsigns.nvim", tag = "v1.0.2", config = true },
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.keymap.set({ "n", "i" }, "<C-l>", function()
+      local line = vim.api.nvim_get_current_line()
+      local updated
+
+      if line:match("%[%s%]") then
+        updated = line:gsub("%[%s%]", "[x]". 1)
+      elseif line:match("%[[xX]%]") then
+        updated = line:gsub("%[[xX]%]", "[ ]", 1)
+      end
+
+      if updated then
+        local pops = vim.api.nvim_win_get_cursor(0)
+        vim.api.nvim_set_current_line(updated)
+        vim.api.nvim_win_set_cursor(0, pos)
+      end
+    end, { bufffer = true, desc = "Toggle markdown checkbox" })
+  end,
+})
