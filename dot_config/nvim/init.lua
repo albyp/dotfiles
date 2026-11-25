@@ -157,7 +157,7 @@ require("lazy").setup({
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "markdown",
   callback = function()
-    vim.keymap.set({ "n", "i" }, "<C-l>", function()
+    vim.keymap.set({ "n", "i" }, "<leader>x", function()
       local line = vim.api.nvim_get_current_line()
       local updated
 
