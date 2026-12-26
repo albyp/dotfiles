@@ -8,7 +8,7 @@ alias ...='cd ../..'
 # -- ls variants ---------------------------------------------------------------
 alias ls='ls --color=auto --group-directories-first'
 alias la='ls -a --color=auto --group-directories-first'
-alias ll='ls -laF --color=auto --group-directories-first'
+alias ll='ls -lF --color=auto --group-directories-first'
 
 # -- Editor --------------------------------------------------------------------
 export EDITOR=nvim VISUAL=nvim
